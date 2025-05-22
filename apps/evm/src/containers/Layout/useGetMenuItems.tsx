@@ -37,8 +37,26 @@ const useGetMenuItems = () => {
         iconName: 'person',
       });
 
+      if (isolatedPoolsRouteEnabled) {
+        menuItems.push({
+          to: routes.isolatedPools.path,
+          // Translation key: do not remove this comment
+          // t('layout.menuItems.isolatedPools')
+          i18nKey: 'layout.menuItems.isolatedPools',
+          iconName: 'fourDots',
+        });
+      }
+
       menuItems.push({
-        to: routes.swaplifi.path,
+        to: routes.rewards.path,
+        // Translation key: do not remove this comment
+        // t('layout.menuItems.account')
+        i18nKey: 'layout.menuItems.rewards',
+        iconName: 'rewards',
+      });
+
+      menuItems.push({
+        to: routes.swapodos.path,
         // Translation key: do not remove this comment
         // t('layout.menuItems.account')
         i18nKey: 'layout.menuItems.swap',
@@ -63,16 +81,6 @@ const useGetMenuItems = () => {
     //   i18nKey: 'layout.menuItems.corePool',
     //   iconName: 'venus',
     // });
-
-    if (isolatedPoolsRouteEnabled) {
-      menuItems.push({
-        to: routes.isolatedPools.path,
-        // Translation key: do not remove this comment
-        // t('layout.menuItems.isolatedPools')
-        i18nKey: 'layout.menuItems.isolatedPools',
-        iconName: 'fourDots',
-      });
-    }
 
     // menuItems.push({
     //   to: routes.vaults.path,

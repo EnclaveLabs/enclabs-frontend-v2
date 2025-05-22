@@ -44,7 +44,7 @@ export const Tables: React.FC<TablesProps> = ({ pool }) => {
         ],
         marketType: 'supply',
         breakpoint: 'md',
-        columns: ['asset', 'type', 'supplyApyLtv', 'userSupplyBalance', 'collateral'],
+        columns: ['asset', 'type', 'supplyApyLtv', 'points', 'userSupplyBalance', 'collateral'],
         initialOrder: {
           orderBy: 'userSupplyBalance',
           orderDirection: 'desc',
@@ -59,7 +59,7 @@ export const Tables: React.FC<TablesProps> = ({ pool }) => {
         ],
         marketType: 'borrow',
         breakpoint: 'md',
-        columns: ['asset', 'type', 'borrowApy', 'userBorrowBalance', 'userPercentOfLimit'],
+        columns: ['asset', 'type', 'borrowApy', 'borrowPoints', 'userBorrowBalance', 'userPercentOfLimit'],
         initialOrder: {
           orderBy: 'userBorrowBalance',
           orderDirection: 'desc',

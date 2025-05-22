@@ -126,6 +126,7 @@
   },
   "assetInfo": {
     "borrowApy": "Borrow APY",
+    "merklApy": "Merkl campaign",
     "distributionApy": "Distribution APY ({{tokenSymbol}})",
     "distributionTooltip": "Distribution rewards are not necessarly initiated and implemented by Enclabs team. Enclabs protocol does not guarantee them and accepts no liability.",
     "primeApy": "Prime APY ({{tokenSymbol}})",
@@ -149,6 +150,7 @@
     "dashboard": "Dashboard",
     "governance": "Governance",
     "isolatedPools": "Isolated pools",
+    "rewards": "Rewards",
     "leaderboard": "Leaderboard",
     "lidoMarket": "Lido market",
     "markets": "Markets",
@@ -365,7 +367,8 @@
       "lidoMarket": "Lido market",
       "swap": "Swap",
       "vai": "VAI",
-      "vaults": "Vaults"
+      "vaults": "Vaults",
+      "rewards": "Rewards"
     },
     "testEnvWarning": "This is a test environment. Do not interact with it for any purpose other than testing. <Link>Go to the official Venus Protocol website</Link>"
   },
@@ -464,6 +467,8 @@
     "columnKeys": {
       "asset": "Asset",
       "type": "Type",
+      "points": "Supply Points",
+      "borrowPoints": "Borrow Points",
       "borrowApy": "APY <InfoIcon />",
       "borrowBalance": "Total borrow",
       "collateral": "Collateral",
@@ -482,6 +487,8 @@
     "columnSelectOptionLabel": {
       "asset": "Asset",
       "type": "Type",
+      "points": "Supply Points",
+      "borrowPoints": "Borrow Points",
       "borrowApy": "Borrow APY",
       "borrowBalance": "Total borrow",
       "collateral": "Collateral",
@@ -1281,5 +1288,14 @@
       "submitButton": "Withdraw"
     },
     "withdrawTabTitle": "Withdraw"
+  },
+  "rewards":{
+    "table":{
+      "rank": "Rank",
+      "address": "Address",
+      "points": "Supply Points",
+      "borrowPoints": "Borrow Points",
+      "date": "Date"
+    }
   }
 }

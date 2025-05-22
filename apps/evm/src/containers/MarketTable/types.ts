@@ -15,7 +15,9 @@ export type ColumnKey =
   | 'liquidity'
   | 'userPercentOfLimit'
   | 'userWalletBalance'
-  | 'type';
+  | 'type'
+  | 'points'
+  | 'borrowPoints';
 
 export interface PoolAsset extends Asset {
   pool: Pool;

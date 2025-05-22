@@ -11,7 +11,9 @@ export const useMarketTableColumns = () => {
       'type',
       'pool',
       'labeledSupplyApyLtv',
+      'points',
       'labeledBorrowApy',
+      'borrowPoints',
     ];
 
     if (accountAddress) {

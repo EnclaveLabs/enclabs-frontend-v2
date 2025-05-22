@@ -31,10 +31,14 @@ import { Apy } from './Apy';
 import { useStyles } from './styles';
 import type { ColumnKey, PoolAsset } from './types';
 import { getTokenType, Tag } from 'components/Tag';
+import { getTokenPoints, Points } from 'components/Points';
+import { getTokenPoints as getTokenBorrowPoints , Points as BorrowPoints } from 'components/BorrowPoints';
 
 // Translation keys: do not remove this comment
 // t('marketTable.columnKeys.asset')
 // t('marketTable.columnKeys.type')
+// t('marketTable.columnKeys.points')
+// t('marketTable.columnKeys.borrowPoints')
 // t('marketTable.columnKeys.supplyApyLtv')
 // t('marketTable.columnKeys.labeledSupplyApyLtv')
 // t('marketTable.columnKeys.borrowApy')
@@ -52,6 +56,8 @@ import { getTokenType, Tag } from 'components/Tag';
 
 // t('marketTable.columnSelectOptionLabel.asset')
 // t('marketTable.columnSelectOptionLabel.type')
+// t('marketTable.columnSelectOptionLabel.points')
+// t('marketTable.columnSelectOptionLabel.borrowPoints')
 // t('marketTable.columnSelectOptionLabel.supplyApyLtv')
 // t('marketTable.columnSelectOptionLabel.labeledSupplyApyLtv')
 // t('marketTable.columnSelectOptionLabel.borrowApy')
@@ -151,7 +157,7 @@ const useGenerateColumns = ({
               column === 'labeledBorrowApy'
             ) {
               return (
-                <Apy className={cn(isPaused && 'text-grey')} asset={poolAsset} column={column} />
+                <Apy className={cn('text-blue font-bold', isPaused && 'text-grey')} classNameBottomValue='text-black' asset={poolAsset} column={column} />
               );
             }
 
@@ -313,6 +319,16 @@ const useGenerateColumns = ({
             if(column == 'type'){
               return (
                 <Tag text={poolAsset.vToken.underlyingToken.address} />
+              );
+            }
+            if(column == 'points'){
+              return (
+                <Points text={poolAsset.vToken.address} />
+              );
+            }
+            if(column == 'borrowPoints'){
+              return (
+                <BorrowPoints text={poolAsset.vToken.address} />
               );
             }
           },
