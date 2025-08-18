@@ -27,7 +27,7 @@ export const featureFlags = {
   sxpDisablingWarning: [ChainId.BSC_MAINNET],
   bethUpdateWarning: [ChainId.BSC_MAINNET],
   convertVrtRoute: [ChainId.BSC_MAINNET, ChainId.BSC_TESTNET],
-  vaiRoute: [ChainId.BSC_MAINNET, ChainId.BSC_TESTNET],
+    vaiRoute: [ChainId.BSC_MAINNET, ChainId.BSC_TESTNET],
   swapRoute: [ChainId.BSC_TESTNET],
   createProposal: [ChainId.BSC_MAINNET, ChainId.BSC_TESTNET],
   voteProposal: [ChainId.BSC_MAINNET, ChainId.BSC_TESTNET],
@@ -43,6 +43,7 @@ export const featureFlags = {
     ChainId.ZKSYNC_MAINNET,
     ChainId.OPTIMISM_MAINNET,
     ChainId.OPTIMISM_SEPOLIA,
+    ChainId.SONIC_MAINNET,
   ],
   marketParticipantCounts: [
     ChainId.BSC_MAINNET,
@@ -56,6 +57,7 @@ export const featureFlags = {
     ChainId.ZKSYNC_MAINNET,
     ChainId.OPTIMISM_SEPOLIA,
     ChainId.OPTIMISM_MAINNET,
+    ChainId.SONIC_MAINNET,
   ],
   isolatedPools: [
     ChainId.BSC_MAINNET,
@@ -64,6 +66,7 @@ export const featureFlags = {
     ChainId.SEPOLIA,
     ChainId.ARBITRUM_ONE,
     ChainId.ARBITRUM_SEPOLIA,
+    ChainId.SONIC_MAINNET,
   ],
   bridgeRoute: [
     ChainId.BSC_MAINNET,
@@ -92,6 +95,7 @@ export const featureFlags = {
     ChainId.ZKSYNC_MAINNET,
     ChainId.OPTIMISM_MAINNET,
     ChainId.OPTIMISM_SEPOLIA,
+    ChainId.SONIC_MAINNET,
   ],
   governanceSearch: [
     ChainId.BSC_TESTNET,

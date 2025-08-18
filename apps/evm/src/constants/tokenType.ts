@@ -1,32 +1,44 @@
 import { theme } from 'theme';
 
 export const tokenType = {
-    LRT: [
-         ""
+    LST: [
+         "0x9F0dF7799f6FDAd409300080cfF680f5A23df4b1", //wOS
+         "0xE5DA20F15420aD15DE0fa650600aFc998bbE3955", //stS
+         
     ],
-    PT: [
-        "0xd1927b1FF6d2EE2Cb3A6B06AB4230726B4FFc816", // pt pump 26dec
-        "0x2161a68cD094F47a4f86E973ff5f4af7D80Bc78d", // pt solv 26dec
-        "0x2d16b3CC6b0E680e91b1A1788182Beb23ccc4078", // pt unibtc 26dec
-        "0xb83D10c4CF7b4f14E3A745a25C52619B344B0B2B", // pt LBTC 26dec
-        "0xe3248D189E8d02AF31B9516612fD855e959B54A5", // pt ebtc 26dec
-        "0xb33808ea0e883138680BA29311a220A7377cdb92", // pt weETH-26JUN2025
+    PT: [ 
+    ],
+    "Spectra PT": [ "0x7002383d2305b8f3b2b7786f50c13d132a22076d", // PT scUSD spectra june
+        "0x3a7ba84bbe869ed318e654dd9b6ff3cf6d531e91", // PT scETH spectra june
+        
+    ],
+    "Pendle PT": [ 
+        "0xbe27993204ec64238f71a527b4c4d5f4949034c3" // PT pendle wstkscusd
+    ],
+    "StableJack YieldToken": [ 
+        "0xd2901D474b351bC6eE7b119f9c920863B0F781b2" // YT scusd
     ],
     Wrapped: [
-        "0xd04b37878C8dEEaEE4Ef38830e78F4BA22c7482D", // Wbtc
-        "0x82af49447d8a07e3bd95bd0d56f35241523fbab1", // WETH
-        "0xC024e43805aE16EC7bb8a572F4D4972489cfdc6E", // cbbtc
-        "0x5979D7b546E38E414F7E9822514be443A4800529", // wstETH
-        "0x35751007a407ca6FEFfE80b3cB397736D2cf4dbe", // weETH
+        "0x50c42deacd8fc9773493ed674b675be577f2634b", // wETH
+        "0x039e2fB66102314Ce7b64Ce5Ce3E5183bc94aD38", // wS
+        "0x3bcE5CB273F0F148010BbEa2470e7b5df84C7812", //scETH
     ],
     aToken: [
-        "0xdf500703Bc7dbC89937B40d1142acb317B34648b", // aEthcbBTC
-        "0xccE9Fa110A04979eEd2E7eb51E50d6Dac3828227", // aEthWBTC
     ],
     Stable: [
-        "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9", // USDT
-        "0xaf88d065e77c8cc2239327c5edb3a432268e5831", // USDC
+        "0x29219dd400f2bf60e5a23d13be72b486d4038894", // USDC.e
+        "0xd3DCe716f3eF535C5Ff8d041c1A41C3bd89b97aE", //scUSD
+        "0xe715cbA7B5cCb33790ceBFF1436809d36cb17E57", //EURC
+        "0xB9EA44D1aa76D5Cfd475C2800E186d3Dea2141a4", //veETHEnclabs
+        "0xd02962DC00A058a00Fc07A8AA9F760ab6D9Bd163", //veUSDEnclabs
     ],
+    "Yield bearing Stable": [
+       
+        "0x6202b9f02e30e5e1c62cc01e4305450e5d83b926", //xUSD
+        "0xaaaaaaaac311d0572bffb4772fe985a750e88805", //wMetaUSD
+        "0x3D75F2BB8aBcDBd1e27443cB5CBCE8A668046C81", //hlp0
+      ],
+  
 };
 
 export const tokenTypeInfo: {
@@ -40,7 +52,7 @@ export const tokenTypeInfo: {
         getUrl: (tokenAddress: string, chain: string) => string;
     };
 } = {
-    LRT: {
+    LST: {
         color: theme.colors.tagTextOrange, // Orange
         borderColor: theme.colors.tagTextOrange,
         backgroundColor: theme.colors.tagBgOrange,
@@ -48,7 +60,7 @@ export const tokenTypeInfo: {
         buttonClassName: 'bg-tagTextOrange bg-tagTextOrange border-tagTextOrange hover:border-tagTextOrange hover:bg-hoverOrange text-lightBlack',
         shadowClassName: 'shadow-md shadow-hoverOrange',
         getUrl:  (tokenAddress: string, chain: string) => 
-            `https://app.uniswap.org/swap?chain=${chain}&inputCurrency=${tokenAddress}`,
+            `swap`,
     },
     PT: {
         color: theme.colors.tagTextGreen, // Green
@@ -58,7 +70,37 @@ export const tokenTypeInfo: {
         buttonClassName: 'bg-tagTextGreen bg-tagTextGreen border-tagTextGreen hover:border-tagTextGreen hover:bg-hoverGreen text-lightBlack',
         shadowClassName: 'shadow-md shadow-hoverGreen',
         getUrl:  (tokenAddress: string, chain: string) => 
-            `https://app.pendle.finance/trade/markets/${tokenAddress}/swap?view=pt&chain=${chain}`,
+            `swap`,
+    },
+    "Spectra PT": {
+        color: theme.colors.tagTextGreen, // Green
+        borderColor: theme.colors.tagTextGreen,
+        backgroundColor: theme.colors.tagBgGreen,
+        hoverColor: theme.colors.hoverGreen,
+        buttonClassName: 'bg-tagTextGreen bg-tagTextGreen border-tagTextGreen hover:border-tagTextGreen hover:bg-hoverGreen text-lightBlack',
+        shadowClassName: 'shadow-md shadow-hoverGreen',
+        getUrl:  (tokenAddress: string, chain: string) => 
+            `swap`,
+    },
+    "Pendle PT": {
+        color: theme.colors.tagTextGreen, // Green
+        borderColor: theme.colors.tagTextGreen,
+        backgroundColor: theme.colors.tagBgGreen,
+        hoverColor: theme.colors.hoverGreen,
+        buttonClassName: 'bg-tagTextGreen bg-tagTextGreen border-tagTextGreen hover:border-tagTextGreen hover:bg-hoverGreen text-lightBlack',
+        shadowClassName: 'shadow-md shadow-hoverGreen',
+        getUrl:  (tokenAddress: string, chain: string) => 
+            `swap`,
+    },
+    "StableJack YieldToken": {
+        color: theme.colors.tagTextGreen, // Green
+        borderColor: theme.colors.tagTextGreen,
+        backgroundColor: theme.colors.tagBgGreen,
+        hoverColor: theme.colors.hoverGreen,
+        buttonClassName: 'bg-tagTextGreen bg-tagTextGreen border-tagTextGreen hover:border-tagTextGreen hover:bg-hoverGreen text-lightBlack',
+        shadowClassName: 'shadow-md shadow-hoverGreen',
+        getUrl:  (tokenAddress: string, chain: string) => 
+            `swap`,
     },
     Wrapped: {
         color: theme.colors.tagTextYellow, // Yellow
@@ -68,7 +110,7 @@ export const tokenTypeInfo: {
         buttonClassName: 'bg-tagTextYellow bg-tagTextYellow border-tagTextYellow hover:border-tagTextYellow hover:bg-hoverYellow text-lightBlack',
         shadowClassName: 'shadow-md shadow-hoverYellow',
         getUrl: (tokenAddress: string, chain: string) =>
-            `https://app.uniswap.org/swap?chain=${chain}&inputCurrency=${tokenAddress}`,
+            `swap`,
     },
     aToken: {
         color: theme.colors.tagTextRed, // Red
@@ -78,7 +120,17 @@ export const tokenTypeInfo: {
         buttonClassName: 'bg-tagTextRed bg-tagTextRed border-tagTextRed hover:border-tagTextRed hover:bg-hoverRed text-lightBlack',
         shadowClassName: 'shadow-md shadow-hoverRed',
         getUrl:  (tokenAddress: string, chain: string) => 
-            ``,
+            `swap`,
+    },
+    "Yield bearing Stable": {
+        color: theme.colors.tagTextBlue, // Blue
+        borderColor: theme.colors.tagTextBlue,
+        backgroundColor: theme.colors.tagBgBlue,
+        hoverColor: theme.colors.hoverBlue,
+        buttonClassName: 'bg-tagTextBlue bg-tagTextBlue border-tagTextBlue hover:border-tagTextBlue hover:bg-hoverBlue text-lightBlack',
+        shadowClassName: 'shadow-md shadow-hoverBlue',
+        getUrl:  (tokenAddress: string, chain: string) => 
+            `swap`,
     },
     Stable: {
         color: theme.colors.tagTextBlue, // Blue
@@ -88,7 +140,7 @@ export const tokenTypeInfo: {
         buttonClassName: 'bg-tagTextBlue bg-tagTextBlue border-tagTextBlue hover:border-tagTextBlue hover:bg-hoverBlue text-lightBlack',
         shadowClassName: 'shadow-md shadow-hoverBlue',
         getUrl:  (tokenAddress: string, chain: string) => 
-            `https://app.uniswap.org/swap?chain=${chain}&inputCurrency=${tokenAddress}`,
+            `swap`,
     },
     Unknown: {
         color: theme.colors.tagTextGrey,
@@ -98,6 +150,6 @@ export const tokenTypeInfo: {
         buttonClassName: 'bg-tagTextGrey bg-tagTextGrey border-tagTextGrey hover:border-tagTextGrey hover:bg-hoverGrey text-lightBlack',
         shadowClassName: 'shadow-md shadow-hoverGrey',
         getUrl:  (tokenAddress: string, chain: string) => 
-            `https://app.uniswap.org/swap?chain=${chain}&inputCurrency=${tokenAddress}`,
+            `swap`,
     }
 };
