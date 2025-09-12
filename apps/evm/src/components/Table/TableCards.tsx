@@ -1,16 +1,20 @@
 /** @jsxImportSource @emotion/react */
 import { Typography } from '@mui/material';
-import { useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import { Spinner } from 'components/Spinner';
-import { Link } from 'containers/Link';
+import { useFormatTo } from 'hooks/useFormatTo';
 import { useTranslation } from 'libs/translations';
+import { useNavigate } from 'react-router-dom';
 
 import { Card } from 'components';
 import { Delimiter } from '../Delimiter';
 import { Select, type SelectOption, type SelectProps } from '../Select';
 import { useStyles } from './styles';
+import { hasAcceptedPoolDisclaimer, isPoolDisclaimed } from 'utilities/disclaimedPools';
+import { PoolDisclaimerModal } from 'components/PoolDisclaimer';
 import type { Order, TableProps } from './types';
+import { Pool } from 'types';
 
 interface TableCardProps<R>
   extends Pick<
@@ -42,7 +46,10 @@ export function TableCards<R>({
 }: TableCardProps<R>) {
   const { t } = useTranslation();
   const styles = useStyles();
-
+  const navigate = useNavigate();
+  const { formatTo } = useFormatTo();
+  const [rowClicked, setRowClicked] = useState<R | undefined>(undefined);
+  const [modalOpen, setModalOpen] = useState(false);
   const [titleColumn, ...otherColumns] = columns;
 
   const selectOptions = useMemo(
@@ -123,25 +130,52 @@ export function TableCards<R>({
             </>
           );
 
+          const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+            if (rowOnClick) {
+              rowOnClick(e, row);
+              return;
+            }
+            if (!getRowHref) {
+              return;
+            }
+            const target = e.target as HTMLElement | null;
+            if (target?.closest('a')) {
+              return;
+            }
+
+            setRowClicked(row);
+            let authorizedToNavigate = true;
+            const poolIsDiclaimed = (row as any).pool?.comptrollerAddress && isPoolDisclaimed(((row as any).pool) as Pool);
+
+            if (poolIsDiclaimed) {
+              authorizedToNavigate = hasAcceptedPoolDisclaimer((row as any).pool.comptrollerAddress)
+              !authorizedToNavigate && setModalOpen(true);
+            }
+
+            if (!authorizedToNavigate) {
+              return;
+            }
+
+            navigate(formatTo({ to: getRowHref(row) }));
+          };
+
           return (
             <Card
               key={rowKey}
               css={styles.tableWrapperMobile({ clickable: !!(rowOnClick || getRowHref), tokenAddress: tokenAddress })}
-              onClick={rowOnClick && ((e: React.MouseEvent<HTMLDivElement>) => rowOnClick(e, row))}
-              asChild
+              onClick={handleClick}
               className='shadow-lg'
             >
-              {getRowHref ? (
-                <Link css={styles.link} to={getRowHref(row)}>
-                  {content}
-                </Link>
-              ) : (
-                <div>{content}</div>
-              )}
+              <div css={styles.link}>{content}</div>
             </Card>
           );
         })}
       </div>
+
+      <PoolDisclaimerModal isOpen={modalOpen} onAgree={() => {
+        setModalOpen(false);
+        getRowHref && navigate(formatTo({ to: getRowHref(rowClicked as R) }));
+      }} onClose={() => setModalOpen(false)} poolAddress={(rowClicked as any)?.pool?.comptrollerAddress ?? ''} />
     </div>
   );
 }

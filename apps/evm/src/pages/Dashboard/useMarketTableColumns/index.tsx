@@ -10,13 +10,15 @@ export const useMarketTableColumns = () => {
       'asset',
       'type',
       'pool',
-      'labeledSupplyApyLtv',
+      'labeledSupplyApy',
+      'ltv',
       'labeledBorrowApy',
+      'supplyBalance'
     ];
 
-    if (accountAddress) {
-      columns.push('userWalletBalance');
-    }
+    // if (accountAddress) {
+    //   columns.push('userWalletBalance');
+    // }
 
     columns.push('liquidity');
 

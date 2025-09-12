@@ -1,17 +1,21 @@
+import EllipsisText from "components/EllipsisText";
+
 export interface LayeredValuesProps {
   topValue: string | number;
-  bottomValue: string | number;
+  bottomValue?: string | number;
   className?: string;
+  classNameBottomValue?: string;
 }
 
 export const LayeredValues: React.FC<LayeredValuesProps> = ({
   topValue,
   bottomValue,
   className,
+  classNameBottomValue = 'text-primary'
 }) => (
-  <div className={className}>
-    <p>{topValue}</p>
-    <p className="text-blue">{bottomValue}</p>
+  <div >
+    <EllipsisText className={className}>{topValue}</EllipsisText>
+    {bottomValue && <p className={classNameBottomValue}>{bottomValue}</p>}
   </div>
 );
 

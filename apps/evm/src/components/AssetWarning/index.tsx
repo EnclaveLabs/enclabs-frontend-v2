@@ -43,7 +43,7 @@ export const AssetWarning: React.FC<AssetWarningProps> = ({
     <div className={className} {...otherProps}>
       <Notice
         className="mb-2"
-        variant="warning"
+        variant="info"
         description={
           <Trans
             // Translation key: do not remove this comment
@@ -75,9 +75,9 @@ export const AssetWarning: React.FC<AssetWarningProps> = ({
           rowOnClick={handleHideAssets}
           className="my-0 p-0 sm:p-0"
           pools={[pool]}
-          columns={['asset', 'type', type === 'borrow' ? 'labeledBorrowApy' : 'supplyApyLtv', 'liquidity']}
+          columns={['asset', 'type', type === 'borrow' ? 'labeledBorrowApy' : 'supplyApy', 'liquidity']}
           initialOrder={{
-            orderBy: type === 'borrow' ? 'labeledBorrowApy' : 'supplyApyLtv',
+            orderBy: type === 'borrow' ? 'labeledBorrowApy' : 'supplyApy',
             orderDirection: type === 'borrow' ? 'desc' : 'asc',
           }}
         />

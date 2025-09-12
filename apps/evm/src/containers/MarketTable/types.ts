@@ -2,8 +2,9 @@ import type { Asset, Pool } from 'types';
 
 export type ColumnKey =
   | 'asset'
-  | 'supplyApyLtv'
-  | 'labeledSupplyApyLtv'
+  | 'supplyApy'
+  | 'labeledSupplyApy'
+  | 'ltv'
   | 'borrowApy'
   | 'labeledBorrowApy'
   | 'pool'
@@ -15,7 +16,9 @@ export type ColumnKey =
   | 'liquidity'
   | 'userPercentOfLimit'
   | 'userWalletBalance'
-  | 'type';
+  | 'type'
+  | 'points'
+  | 'borrowPoints';
 
 export interface PoolAsset extends Asset {
   pool: Pool;

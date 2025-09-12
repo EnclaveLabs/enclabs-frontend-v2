@@ -40,13 +40,14 @@ export const PoolUi: React.FC<PoolUiProps> = ({ pool }) => {
           'asset',
           'type',
           'supplyBalance',
-          'labeledSupplyApyLtv',
+          'labeledSupplyApy',
+          'ltv',
           'borrowBalance',
           'labeledBorrowApy',
           'liquidity',
         ]}
         initialOrder={{
-          orderBy: 'labeledSupplyApyLtv',
+          orderBy: 'labeledSupplyApy',
           orderDirection: 'desc',
         }}
       />

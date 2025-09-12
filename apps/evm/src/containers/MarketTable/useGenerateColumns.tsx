@@ -27,16 +27,22 @@ import {
   isAssetPaused,
 } from 'utilities';
 
-import { Apy } from './Apy';
+import { Apy, ApyPercent } from './Apy';
 import { useStyles } from './styles';
 import type { ColumnKey, PoolAsset } from './types';
 import { getTokenType, Tag } from 'components/Tag';
+import { getTokenPoints, Points } from 'components/Points';
+import { getTokenPoints as getTokenBorrowPoints , Points as BorrowPoints } from 'components/BorrowPoints';
+import EllipsisText from 'components/EllipsisText';
+import EllipsisLink from 'components/EllipsisLink';
 
 // Translation keys: do not remove this comment
 // t('marketTable.columnKeys.asset')
 // t('marketTable.columnKeys.type')
-// t('marketTable.columnKeys.supplyApyLtv')
-// t('marketTable.columnKeys.labeledSupplyApyLtv')
+// t('marketTable.columnKeys.points')
+// t('marketTable.columnKeys.borrowPoints')
+// t('marketTable.columnKeys.supplyApy')
+// t('marketTable.columnKeys.labeledSupplyApy')
 // t('marketTable.columnKeys.borrowApy')
 // t('marketTable.columnKeys.labeledBorrowApy')
 // t('marketTable.columnKeys.pool')
@@ -52,8 +58,10 @@ import { getTokenType, Tag } from 'components/Tag';
 
 // t('marketTable.columnSelectOptionLabel.asset')
 // t('marketTable.columnSelectOptionLabel.type')
-// t('marketTable.columnSelectOptionLabel.supplyApyLtv')
-// t('marketTable.columnSelectOptionLabel.labeledSupplyApyLtv')
+// t('marketTable.columnSelectOptionLabel.points')
+// t('marketTable.columnSelectOptionLabel.borrowPoints')
+// t('marketTable.columnSelectOptionLabel.supplyApy')
+// t('marketTable.columnSelectOptionLabel.labeledSupplyApy')
 // t('marketTable.columnSelectOptionLabel.borrowApy')
 // t('marketTable.columnSelectOptionLabel.labeledBorrowApy')
 // t('marketTable.columnSelectOptionLabel.pool')
@@ -77,7 +85,6 @@ const useGenerateColumns = ({
   const { corePoolComptrollerContractAddress } = useGetChainMetadata();
   const { t, Trans } = useTranslation();
   const styles = useStyles();
-
   const columns: TableColumn<PoolAsset>[] = useMemo(
     () =>
       columnKeys.map((column, index) => {
@@ -99,7 +106,7 @@ const useGenerateColumns = ({
               }}
             />
           );
-        } else if (column === 'supplyApyLtv' || column === 'labeledSupplyApyLtv') {
+        } else if (column === 'supplyApy' || column === 'labeledSupplyApy') {
           columnLabel = (
             <Trans
               i18nKey={`marketTable.columnKeys.${column}`}
@@ -130,8 +137,8 @@ const useGenerateColumns = ({
 
             if (column === 'asset') {
               return (
-                <div className="flex items-center space-x-2">
-                  <TokenIconWithSymbol token={poolAsset.vToken.underlyingToken} />
+                <div className="flex items-center space-x-2 min-w-0">
+                  <TokenIconWithSymbol token={poolAsset.vToken.underlyingToken} className='min-w-0'/>
 
                   {isPaused && (
                     <InfoIcon
@@ -145,13 +152,17 @@ const useGenerateColumns = ({
             }
 
             if (
-              column === 'supplyApyLtv' ||
+              column === 'supplyApy' ||
               column === 'borrowApy' ||
-              column === 'labeledSupplyApyLtv' ||
+              column === 'labeledSupplyApy' ||
               column === 'labeledBorrowApy'
             ) {
               return (
-                <Apy className={cn(isPaused && 'text-grey')} asset={poolAsset} column={column} />
+                <>
+                 <Apy className={cn('text-primary font-bold', isPaused && 'text-grey')} classNameBottomValue='text-black' asset={poolAsset} column={column} />
+                 {['supplyApy', 'labeledSupplyApy'].includes(column) && <Points address={poolAsset.vToken.address}/>}
+                 {['borrowApy', 'labeledBorrowApy'].includes(column) && <BorrowPoints address={poolAsset.vToken.address}/>}
+                </>
               );
             }
 
@@ -202,15 +213,14 @@ const useGenerateColumns = ({
 
               return (
                 <div>
-                  <Link
-                    to={to}
-                    className={cn(
-                      'hover:text-blue text-sm underline',
-                      isPaused ? 'text-grey' : 'text-lightBlack',
-                    )}
-                  >
-                    {poolAsset.pool.name}
-                  </Link>
+                  <EllipsisLink
+                  to={to}
+                  className={cn(
+                    'hover:text-primary text-sm',
+                    isPaused ? 'text-grey' : 'text-lightBlack',
+                  )}>
+                  {poolAsset.pool.name}
+                  </EllipsisLink>
                 </div>
               );
             }
@@ -309,12 +319,29 @@ const useGenerateColumns = ({
                 </div>
               );
             }
+
+            if(column == 'ltv'){
+              
+              return (
+                <ApyPercent asset={poolAsset} />
+              );
+            }
             
             if(column == 'type'){
               return (
                 <Tag text={poolAsset.vToken.underlyingToken.address} />
               );
             }
+            /*if(column == 'points'){
+              return (
+                <Points address={poolAsset.vToken.address} />
+              );
+            }
+            if(column == 'borrowPoints'){
+              return (
+                <BorrowPoints address={poolAsset.vToken.address} />
+              );
+            }*/
           },
           sortRows:
             column === 'asset'
@@ -331,7 +358,7 @@ const useGenerateColumns = ({
                     return compareBigNumbers(roaABorrowApy, roaBBorrowApy, direction);
                   }
 
-                  if (column === 'supplyApyLtv' || column === 'labeledSupplyApyLtv') {
+                  if (column === 'supplyApy' || column === 'labeledSupplyApy' || column === 'ltv') {
                     const roaASupplyApy = rowA.supplyApyPercentage.plus(
                       getCombinedDistributionApys({ asset: rowA }).totalSupplyApyPercentage,
                     );
